@@ -11,6 +11,7 @@ export function TrendChart({ readings }: { readings: Reading[] }) {
   const x = readings.map((r) => new Date(r.takenAt))
   return (
     <Box>
+      <Box aria-hidden="true">
       <LineChart
         height={300}
         xAxis={[{ data: x, scaleType: 'time' }]}
@@ -20,6 +21,7 @@ export function TrendChart({ readings }: { readings: Reading[] }) {
           { data: readings.map((r) => r.pulse), label: 'Pulse' },
         ]}
       />
+      </Box>
       <Box component="table" sx={srOnly}>
         <caption>Blood pressure readings over time</caption>
         <thead>

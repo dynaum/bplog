@@ -11,7 +11,7 @@ function Stat({ label, value }: { label: string; value: string }) {
     <Card variant="outlined">
       <CardContent>
         <Typography variant="overline" color="text.secondary">{label}</Typography>
-        <Typography variant="h6">{value}</Typography>
+        <Typography variant="h6" component="p">{value}</Typography>
       </CardContent>
     </Card>
   )
@@ -28,7 +28,7 @@ export function SummaryStats({ summary }: { summary: Summary }) {
         <Grid size={{ xs: 6, sm: 3 }}><Stat label="Sys min/max" value={`${summary.minSystolic}/${summary.maxSystolic}`} /></Grid>
       </Grid>
       <div>
-        <Typography variant="subtitle2" gutterBottom>Category breakdown</Typography>
+        <Typography variant="subtitle2" component="p" gutterBottom>Category breakdown</Typography>
         <Box sx={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', gap: 2 }}>
           {(Object.keys(CATEGORY_LABELS) as Category[]).map((k) => (
             <Typography key={k} variant="body2">
