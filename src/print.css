@@ -1,0 +1,5 @@
+@media print {
+  nav, .no-print, .MuiBottomNavigation-root { display: none !important; }
+  main { max-width: none !important; padding: 0 !important; }
+  body { background: #fff; }
+}
