@@ -15,7 +15,7 @@ export function ThemeModeProvider({ children }: { children: ReactNode }) {
   const [mode, setModeState] = useState<Mode>('system')
 
   useEffect(() => {
-    getSetting<Mode>('theme', 'system').then(setModeState)
+    getSetting<Mode>('theme', 'system').then(setModeState).catch(() => {})
   }, [])
 
   const setMode = (m: Mode) => {

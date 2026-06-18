@@ -29,4 +29,9 @@ describe('serialize/parseBackup', () => {
     const bad = JSON.stringify({ app: 'bplog', version: 1, exportedAt: 'x', readings: [{ id: '1' }] })
     expect(() => parseBackup(bad)).toThrow()
   })
+  it('throws when tags contains non-string elements', () => {
+    const badReading = { ...reading, tags: [1] }
+    const bad = JSON.stringify({ app: 'bplog', version: 1, exportedAt: 'x', readings: [badReading] })
+    expect(() => parseBackup(bad)).toThrow(/malformed/)
+  })
 })

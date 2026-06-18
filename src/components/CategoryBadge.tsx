@@ -1,5 +1,6 @@
 import { Chip } from '@mui/material'
 import { useTheme } from '@mui/material/styles'
+import WarningAmberIcon from '@mui/icons-material/WarningAmber'
 import { classify } from '../lib/categories'
 import { categoryColor } from '../theme/categoryColors'
 
@@ -11,7 +12,8 @@ export function CategoryBadge({ systolic, diastolic }: { systolic: number; diast
     <Chip
       label={info.label}
       size="small"
-      sx={{ bgcolor: color, color: theme.palette.getContrastText(color), fontWeight: 600 }}
+      icon={info.key === 'crisis' ? <WarningAmberIcon /> : undefined}
+      sx={{ bgcolor: color, color: theme.palette.getContrastText(color), fontWeight: 600, '& .MuiChip-icon': { color: 'inherit' } }}
     />
   )
 }

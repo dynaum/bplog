@@ -23,7 +23,7 @@ function isReading(value: unknown): value is Reading {
     typeof r.systolic === 'number' &&
     typeof r.diastolic === 'number' &&
     typeof r.pulse === 'number' &&
-    Array.isArray(r.tags) &&
+    Array.isArray(r.tags) && r.tags.every((t) => typeof t === 'string') &&
     typeof r.note === 'string' &&
     typeof r.createdAt === 'string'
   )

@@ -3,7 +3,7 @@ import type { Summary } from '../lib/stats'
 import type { Category } from '../lib/types'
 
 const CATEGORY_LABELS: Record<Category, string> = {
-  normal: 'Normal', elevated: 'Elevated', stage1: 'Stage 1', stage2: 'Stage 2', crisis: 'Crisis',
+  normal: 'Normal', elevated: 'Elevated', stage1: 'Stage 1', stage2: 'Stage 2', crisis: 'Hypertensive crisis',
 }
 
 function Stat({ label, value }: { label: string; value: string }) {

@@ -5,6 +5,7 @@ export function buildTheme(mode: 'light' | 'dark'): Theme {
     palette: {
       mode,
       primary: { main: '#1565c0' },
+      contrastThreshold: 4.5,
     },
     shape: { borderRadius: 16 },
     typography: {
