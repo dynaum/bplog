@@ -29,8 +29,11 @@ import cover backup and sharing. The project is open source.
 ## 2. Tech stack
 
 - React + Vite + TypeScript
+- MUI (Material UI), implementing Material 3, as the component and design system
+- Roboto + Material Symbols for type and icons
 - IndexedDB for storage, via the `idb` wrapper
-- uPlot for charts (small and fast; text/table alternatives always present)
+- `@mui/x-charts` for charts, for visual cohesion with the design system
+  (text/table alternatives always present)
 - `vite-plugin-pwa` for the service worker, offline support, add-to-home-screen
 - `npm` for package management
 - GitHub Pages for hosting, with a `CNAME` for `bplog.dynaum.com`
@@ -108,13 +111,22 @@ adds an icon plus prominent text.
 
 ## 6. Layout and visual design
 
+Material Design 3, built with MUI, aiming for a premium feel.
+
 - Clean, calm, clinical but friendly. Generous spacing, large readable numbers
   on the log inputs.
-- Tap targets at least 44x44px.
-- Mobile-first single column. Wider screens expand Trends and Report.
-- Light and dark mode, system default with a manual toggle.
-- A restrained color system: one accent plus category colors chosen to stay
+- Material 3 color system from a single seed color, with tonal surfaces and
+  elevation. Category colors are mapped into the palette so they stay
   distinguishable in both themes and for color blindness.
+- Roboto type scale for clear hierarchy. Material Symbols for icons.
+- Premium polish: meaningful Material motion (smooth state and route
+  transitions, ripples, container transforms where they help), refined empty
+  states, and considered micro-interactions. All motion respects
+  `prefers-reduced-motion`.
+- Tap targets at least 44x44px.
+- Mobile-first single column with a Material bottom navigation bar. Wider
+  screens expand Trends and Report and may use a navigation rail.
+- Light and dark mode, system default with a manual toggle, both fully themed.
 
 ## 7. Accessibility (WCAG 2.1 AA target)
 

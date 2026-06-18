@@ -20,8 +20,8 @@ In design. See the spec at
 
 ## Tech
 
-React + Vite + TypeScript, IndexedDB, uPlot, vite-plugin-pwa. Hosted on GitHub
-Pages.
+React + Vite + TypeScript, MUI (Material 3), `@mui/x-charts`, IndexedDB,
+vite-plugin-pwa. Hosted on GitHub Pages.
 
 ## License
 
