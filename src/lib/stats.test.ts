@@ -23,6 +23,10 @@ describe('summarize', () => {
     expect(s.count).toBe(0)
     expect(s.avgSystolic).toBe(0)
     expect(s.categoryCounts.normal).toBe(0)
+    expect(s.categoryCounts.elevated).toBe(0)
+    expect(s.categoryCounts.stage1).toBe(0)
+    expect(s.categoryCounts.stage2).toBe(0)
+    expect(s.categoryCounts.crisis).toBe(0)
   })
   it('computes averages rounded to nearest integer', () => {
     const s = summarize([make({ systolic: 121 }), make({ systolic: 124 })])
