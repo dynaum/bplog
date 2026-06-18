@@ -30,5 +30,13 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/setupTests.ts'],
     passWithNoTests: true,
+    server: {
+      // MUI v9 imports react-transition-group via a directory path that Node
+      // ESM resolution rejects under jsdom; inlining these forces Vite to
+      // bundle them so the tests can resolve the modules.
+      deps: {
+        inline: ['@mui/material', '@mui/icons-material', 'react-transition-group'],
+      },
+    },
   },
 })
