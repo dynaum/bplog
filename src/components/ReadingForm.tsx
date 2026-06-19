@@ -7,8 +7,22 @@ import type { Period, Reading } from '../lib/types'
 import { validateReadingInput } from '../lib/validation'
 import { classify } from '../lib/categories'
 import { newId } from '../lib/db'
+import { CategoryBadge } from './CategoryBadge'
 
 const DEFAULT_TAGS = ['Headache', 'Dizziness', 'Chest discomfort', 'Fatigue', 'Stress']
+
+// Large optical-serif numerals make the readings feel considered, not clerical.
+const bigNumberField = {
+  '& input': {
+    fontFamily: '"Fraunces", Georgia, serif',
+    fontSize: '2rem',
+    fontWeight: 600,
+    textAlign: 'center' as const,
+    paddingTop: '18px',
+    paddingBottom: '10px',
+    letterSpacing: '0.01em',
+  },
+}
 
 interface Props {
   initial?: Reading
@@ -71,12 +85,14 @@ export function ReadingForm({ initial, defaultPeriod = 'morning', onSubmit, subm
             label="Systolic" value={systolic} onChange={(e) => setSystolic(e.target.value)}
             error={!!errors.systolic} helperText={errors.systolic ?? 'mmHg'}
             slotProps={{ htmlInput: { inputMode: 'numeric', pattern: '[0-9]*', 'aria-label': 'Systolic pressure in mmHg' } }}
+            sx={bigNumberField}
             fullWidth required
           />
           <TextField
             label="Diastolic" value={diastolic} onChange={(e) => setDiastolic(e.target.value)}
             error={!!errors.diastolic} helperText={errors.diastolic ?? 'mmHg'}
             slotProps={{ htmlInput: { inputMode: 'numeric', pattern: '[0-9]*', 'aria-label': 'Diastolic pressure in mmHg' } }}
+            sx={bigNumberField}
             fullWidth required
           />
         </Stack>
@@ -84,6 +100,7 @@ export function ReadingForm({ initial, defaultPeriod = 'morning', onSubmit, subm
           label="Pulse" value={pulse} onChange={(e) => setPulse(e.target.value)}
           error={!!errors.pulse} helperText={errors.pulse ?? 'bpm'}
           slotProps={{ htmlInput: { inputMode: 'numeric', pattern: '[0-9]*', 'aria-label': 'Pulse in beats per minute' } }}
+          sx={bigNumberField}
           fullWidth required
         />
         <ToggleButtonGroup
@@ -95,9 +112,10 @@ export function ReadingForm({ initial, defaultPeriod = 'morning', onSubmit, subm
         </ToggleButtonGroup>
 
         {preview && (
-          <Typography role="status" variant="body2">
-            Category: <strong>{preview.label}</strong>
-          </Typography>
+          <Stack direction="row" spacing={1} role="status" sx={{ alignItems: 'center' }}>
+            <Typography variant="body2" color="text.secondary">Category</Typography>
+            <CategoryBadge systolic={nums.systolic} diastolic={nums.diastolic} />
+          </Stack>
         )}
 
         <Box>
